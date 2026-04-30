@@ -1,0 +1,442 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to top, #dcdffd, #6e82c2);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.2rem;
+  padding: 0.5rem 1.5rem;
+  position: fixed;
+  top: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  background: rgba(110, 130, 194, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(60, 60, 100, 0.08);
+  min-width: 180px;
+  max-width: 90vw;
+}
+
+.user-greeting {
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-weight: 360;
+}
+
+.logout-btn {
+  background: #ca3e2e;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-left: 1.2rem;
+  position: static;
+  width: auto;
+  z-index: 1100;
+}
+
+.logout-btn:hover {
+  background: #b0301f;
+}
+
+@media (max-width: 600px) {
+  .user-bar {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 120px;
+    max-width: 99vw;
+    top: 1.2rem;
+    padding: 0.4rem 0.7rem;
+  }
+  .logout-btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    margin-left: 0.7rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .user-bar {
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 80px;
+    max-width: 99vw;
+    top: 0.4rem;
+    padding: 0.3rem 0.3rem;
+    border-radius: 10px;
+  }
+  .logout-btn {
+    margin: 0.5rem 0 0 0;
+    width: 100%;
+    font-size: 0.9rem;
+  }
+}
+
+.container {
+  max-width: 600px;
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+
+  transition: all 0.3s ease;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #2c3e66;
+}
+
+#task-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+#task-input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: 2px solid #e0e4ec;
+  border-radius: 60px;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.2s;
+}
+
+#task-input:focus {
+  border-color: #6e82c2;
+}
+
+#task-form button {
+  background: #6e82c2;
+  color: white;
+  border: none;
+  padding: 0 1.5rem;
+  border-radius: 60px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#task-form button:hover {
+  background: #5a6eaa;
+}
+
+#task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  margin-bottom: 2rem;
+}
+
+#task-list:empty::before {
+  content: 'Here will be a tasks...';
+  text-align: center;
+  font-size: 1.6rem;
+  color: #888;
+  font-style: italic;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5em;
+  padding: 0.5em 1em;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.task-item:hover {
+  background: #f9f9f9;
+}
+
+.task-index {
+  color: #888;
+  min-width: 2em;
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.task-name {
+  flex: 1;
+  word-break: break-word;
+  padding-right: 2.5rem;
+}
+
+.delete-btn {
+  opacity: 0;
+  cursor: pointer;
+  color: #fff;
+  background: #e74c3c;
+  border-radius: 2px;
+  width: 1.45em;
+  height: 1.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1em;
+  position: absolute;
+  right: 0.5em;
+  top: 50%;
+  transform: translateY(-50%);
+  transition:
+    opacity 0.2s,
+    background-color 0.2s;
+  z-index: 1;
+  border: none;
+  font-weight: bold;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 0.5em;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1;
+}
+
+.task-item:hover .checkbox-container {
+  opacity: 1;
+}
+
+.checkbox-container input[type='checkbox'] {
+  width: 1.1em;
+  height: 1.1em;
+  accent-color: #6e82c2;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #c0392b;
+}
+
+.task-item:hover .delete-btn {
+  opacity: 1;
+}
+
+.task-name.completed {
+  text-decoration: line-through;
+  color: #8f9bb3;
+}
+
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+
+  border-top: 2px dashed #a8ceff;
+  border-bottom: 2px dashed #4b6d99;
+
+  border-left: 4px solid rgba(168, 176, 255, 0.692);
+  border-right: 4px solid rgba(168, 176, 255, 0.692);
+
+  font-size: 0.85rem;
+  color: #5b6e8c;
+
+  background-color: #f0f4ff;
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+}
+
+footer a {
+  color: #6e82c2;
+  text-decoration: none;
+}
+
+footer a:hover {
+  font-weight: bold;
+}
+
+@media (max-width: 500px) {
+  body {
+    padding: 1rem;
+  }
+  button {
+    font-size: 20px;
+    height: 2.5em;
+  }
+  .container {
+    padding: 1.5rem;
+  }
+  #task-form {
+    flex-direction: column;
+  }
+  .task-name {
+    padding-right: 1.5rem;
+  }
+  .delete-btn {
+    width: 1.2em;
+    height: 1.2em;
+    right: 0.3em;
+  }
+}
+
+/* ===== Панель аутентификации ===== */
+#auth-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Информационный блок */
+.info-box {
+  background: linear-gradient(135deg, #f0f4ff, #d9e2ff);
+  border-left: 5px groove #6e82c2;
+  padding: 1rem 1.8rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: #2c3e66;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Кнопки переключения форм */
+.auth-buttons {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.auth-buttons button {
+  background: transparent;
+  border: 2px solid #6e82c2;
+  color: #6e82c2;
+  padding: 0.6rem 1.8rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-buttons button:hover {
+  background: #6e82c2;
+  color: white;
+}
+
+/* Формы логина/регистрации */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.auth-form input {
+  padding: 0.8rem 1rem;
+  border: 2px solid #e0e4ec;
+  border-radius: 60px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #6e82c2;
+}
+
+.auth-form button {
+  background: transparent;
+  color: #6e82c2;
+  border: 2px solid #6e82c2;
+  padding: 0.8rem;
+  border-radius: 60px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-form button:hover {
+  background: #6e82c2;
+  color: white;
+}
+
+#show-login:hover {
+  background: linear-gradient(130deg, #a0beff, #456ab9, rgba(159, 67, 235, 0.705));
+  border-color: #866bff;
+  color: #ffffff;
+  font-weight: bolder;
+  box-shadow: 0 4px 0 2px rgba(205, 144, 255, 0.624);
+}
+
+.hidden {
+  display: none !important;
+
+  /* 
+  ИИ агент дополнил, !important нужно для того, 
+  чтобы гарантировать, что этот класс будет работать 
+  даже если другие стили пытаются переопределить display 
+  */
+}
+
+/* Панель приложения (задачи) */
+#app-panel {
+  margin-bottom: 2rem;
+}
+
+/* Адаптация для маленьких экранов – чтобы кнопки не разъезжались */
+@media (max-width: 500px) {
+  .auth-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .auth-form {
+    padding: 1rem;
+  }
+}
+
+/* Система уведомлений (Toasts) */
+.toast {
+  position: fixed;
+  bottom: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgb(38, 40, 48), #373849, #3b3b5c, #3f3f6f);
+  color: white;
+  padding: 0.8rem 0.6rem;
+  border-radius: 16px;
+  font-size: 1rem;
+  z-index: 1000;
+  transition: opacity 0.3s;
+}
+
+.toast.hidden {
+  display: none;
+}

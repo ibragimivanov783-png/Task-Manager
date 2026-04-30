@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Task Manager</h1>
+
+    <div id="auth-panel">
+      <div class="info-box">
+        <p>Welcome to the Task Manager! Please log in or register to manage your tasks.</p>
+      </div>
+
+      <div class="auth-buttons">
+        <button id="show-login">Login</button>
+        <button id="show-register">Register</button>
+      </div>
+
+      <form id="login-form" class="auth-form hidden">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit" id="login-submit">Login</button>
+      </form>
+
+      <form id="register-form" class="auth-form hidden">
+        <input type="text" id="reg-username" placeholder="Username" required>
+        <input type="password" id="reg-password" placeholder="Password" required>
+        <button type="submit" id="register-submit">Register</button>
+      </form>
+
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    
+    <div id="app-panel" class="hidden">
+      <div class="user-bar">
+        <div class="user-greeting">
+          Hello, <span id="username-display"></span> <a style="font-weight: bold;">!</a>
+        </div>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+      </div>
+
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="Enter a new task" required>
+        <button type="submit">Add Task</button>
+      </form>
+      <ul id="task-list"></ul>
+    </div>
+
+    <footer>
+      <p>&copy; The just Task Manager on a website!</p>
+      <a href="https://github.com/добавлюНаАлгоритмике." target="_blank">GitHub Repository</a>
+    </footer>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
